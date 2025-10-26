@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUSTOMER SERVICE AGENT PAYROLL</title>
+    <link rel="stylesheet" href="stylesheets.css">
+</head>
+<body>
+    <div class="container">
+        <h1>CUSTOMER SERVICE AGENT PAYROLL</h1>
+        <form id="payrollForm">
+            <label>ID NUMBER</label>
+            <input type="text" id="idnumber" value="13-345-6" required>
+
+            <label>LAST NAME</label>
+            <input type="text" id="lastname" value=" " required>
+
+            <label>FIRST NAME</label>
+            <input type="text" id="firstname" value=" " required>
+
+            <label>MIDDLE NAME</label>
+            <input type="text" id="middlename" value=" " required>
+
+            <label>POSITION</label>
+            <input type="text" id="position" value=" " required>
+
+            <label>RATE</label>
+            <input type="number" id="rate" value="695" required>
+
+            <label>WORK DAYS</label>
+            <input type="number" id="days" value="9" required>
+
+            <button type="submit">SUBMIT</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("payrollForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const id = document.getElementById("idnumber").value;
+            const last = document.getElementById("lastname").value;
+            const first = document.getElementById("firstname").value;
+            const middle = document.getElementById("middlename").value;
+            const pos = document.getElementById("position").value;
+            const rate = parseFloat(document.getElementById("rate").value);
+            const days = parseFloat(document.getElementById("days").value);
+
+            const params = new URLSearchParams({
+                id, last, first, middle, pos, rate, days
+            });
+
+            window.location.href = "display.html?" + params.toString();
+        });
+    </script>
+</body>
+</html>

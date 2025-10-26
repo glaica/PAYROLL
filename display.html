@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll Result</title>
+    <link rel="stylesheet" href="styledisplay.css">
+</head>
+<body>
+    <div class="display-box">
+        <h1>CUSTOMER SERVICE AGENT PAYROLL</h1>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        const id = params.get("id");
+        const name = `${params.get("last")}, ${params.get("first")} ${params.get("middle").charAt(0)}.`;
+        const position = params.get("pos");
+        const rate = parseFloat(params.get("rate"));
+        const days = parseFloat(params.get("days"));
+        const gross = rate * days;
+
+        const sss = gross * 0.05;
+        const pagibig = gross * 0.03;
+        const philhealth = gross * 0.02;
+        const tax = gross * 0.05;
+        const totalDeduction = sss + pagibig + philhealth + tax;
+        const netPay = gross - totalDeduction;
+
+        document.getElementById("output").innerHTML = `
+            <p><strong>ID:</strong> ${id}</p>
+            <p><strong>NAME:</strong> ${name}</p>
+            <p><strong>POSITION:</strong> ${position}</p>
+            <p><strong>RATE:</strong> ${rate.toFixed(2)}</p>
+            <p><strong>DAYS:</strong> ${days}</p>
+            <p><strong>GROSS PAY:</strong> ${gross.toFixed(2)}</p>
+
+            <h3>DEDUCTIONS</h3>
+            <p>SSS(5%): ${sss.toFixed(2)}</p>
+            <p>PAG-IBIG(3%): ${pagibig.toFixed(2)}</p>
+            <p>PHILHEALTH(2%): ${philhealth.toFixed(2)}</p>
+            <p>TAX(5%): ${tax.toFixed(2)}</p>
+            <p><strong>TOTAL DEDUCTION:</strong> ${totalDeduction.toFixed(2)}</p>
+            <p><strong>NET PAY:</strong> ${netPay.toFixed(2)}</p>
+        `;
+    </script>
+</body>
+</html>
